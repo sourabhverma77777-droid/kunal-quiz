@@ -1,0 +1,65 @@
+[6:25 pm, 10/06/2026] ....SOURABH....: <!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+
+<h1>Simple Quiz</h1>
+
+<form action="/result" method="POST">
+
+{% for q in questions %}
+
+<h3>{{ loop.index }}. {{ q.question }}</h3>
+
+{% for option in q.options %}
+
+<label>
+<input type="radio" name="q{{ loop.parent.index0 }}" value="{{ option }}" required>
+{{ option }}
+</label>
+<br>
+
+{% endfor %}
+
+<br>
+
+{% endfor %}
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
+[6:27 pm, 10/06/2026] ....SOURABH....: TEMPLATE/ RESULT. HTML
+[6:27 pm, 10/06/2026] ....SOURABH....: <!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+
+<h1>Quiz Finished</h1>
+
+<h2>Your Score</h2>
+
+<h1>{{ score }} / {{ total }}</h1>
+
+<a href="/">
+<button>Play Again</button>
+</a>
+
+</div>
+
+</body>
+</html>
